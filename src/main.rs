@@ -7,7 +7,7 @@ use crate::health::health::health;
 async fn main() {
     let app = Router::new()
         .route("/health", get(health))
-        .route("/jobs", post(handler));
+        .route("/jobs", post());
 
     let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await.unwrap();
 
