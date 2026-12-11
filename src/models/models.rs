@@ -1,13 +1,14 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct job{
-    jobid: u16,
-    status: jobstatus,
-    maxretries: u8,
+pub struct jobstruct{
+    pub jobid: u16,
+    pub status: jobstatus,
+    pub maxretries: u8,
 }
 
-enum jobstatus {
+#[derive(Deserialize)]
+pub enum jobstatus {
     Pending,
     Failed,
     Completed,
