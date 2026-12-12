@@ -1,4 +1,6 @@
 use axum::{Router, routing::{get, post}};
+use sqlx::{postgres::PgPoolOptions, PgPool};
+use std::env;
 
 mod health;
 mod models;
@@ -9,6 +11,15 @@ use crate::jobs::jobs::post_jobs;
 
 #[tokio::main]
 async fn main() {
+    dotenvy::dotenv().ok();
+    let db_url = env::var("DATABASE_URL").expect("DATABASE_URL must be set");
+
+    let pool = PgPoolOptions::new()
+        .max_connections(5)
+        .connect(&db_url)
+        .await
+        .expect("Failed to connect to Postgres");
+
     let app = Router::new()
         .route("/health", get(health))
         .route("/jobs", post(post_jobs));
