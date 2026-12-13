@@ -7,9 +7,11 @@ pub struct jobstruct{
     pub maxretries: i8,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, sqlx::Type)]
+#[sqlx(type_name = "TEXT")]
 pub enum jobstatus {
     Pending,
     Failed,
     Completed,
+    Running,
 }
