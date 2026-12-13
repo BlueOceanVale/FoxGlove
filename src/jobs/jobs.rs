@@ -1,5 +1,5 @@
 use axum::{Json, extract::State, http::StatusCode};
-use sqlx::{PgPool, error};
+use sqlx::PgPool;
 use crate::models::models::jobstruct;
 
 
@@ -13,5 +13,12 @@ pub async fn post_jobs(
         .bind(job.maxretries)
         .execute(&pool)
         .await; 
-    StatusCode::OK
+
+    match result {
+        Ok(_) => StatusCode::CREATED,
+        Err(err) => {
+            eprintln!("Failed to insert jobs: {err}");
+            StatusCode::INTERNAL_SERVER_ERROR
+        }
+    }
 }
