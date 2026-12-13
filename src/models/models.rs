@@ -2,9 +2,9 @@ use serde::Deserialize;
 
 #[derive(Deserialize)]
 pub struct jobstruct{
-    pub jobid: u16,
+    pub jobid: i16,
     pub status: jobstatus,
-    pub maxretries: u8,
+    pub maxretries: i8,
 }
 
 #[derive(Deserialize)]

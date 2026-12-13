@@ -8,5 +8,5 @@ axum = "0.8.9"
 serde = {version="1.0.230", features=["derive"]}
 serde_json = "1.0.157"
 tokio = {version="1.54.1", features=["full"]}
-sqlx = {version="0.8", feature=["runtime-tokio", "postgres"]}
+sqlx = { version = "0.8", features = ["runtime-tokio", "postgres"] }
 dotenvy = "0.15"
