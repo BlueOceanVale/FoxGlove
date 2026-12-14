@@ -1,10 +1,9 @@
 use axum::{Json, extract::State, http::StatusCode};
-use sqlx::PgPool;
-use crate::models::models::{jobstruct, jobtype};
+use sqlx::{PgPool, FromRow};
+use crate::models::models::{ClaimedJob, jobstruct, jobtype};
 use crate::jobs::email::send_emails;
 use crate::jobs::files::create_files;
 use crate::jobs::reports::generate_report;
-
 
 pub async fn post_jobs(
     State(pool): State<PgPool>,
@@ -29,4 +28,8 @@ pub async fn post_jobs(
     }
 }
 
-async fn claim_next_job() {}
+async fn claim_next_job(
+    pool: &PgPool
+) -> Result<Option<ClaimedJob>, sqlx::Error> {
+    let mut tx = pool.begin().await;
+}

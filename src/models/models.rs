@@ -8,6 +8,13 @@ pub struct jobstruct{
     pub jobtype: jobtype,
 }
 
+pub struct ClaimedJob {
+    jobid: String,
+    jobtype: jobtype,
+    retries: i32,
+    maxretries: i32,
+}
+
 #[derive(Deserialize, sqlx::Type)]
 #[sqlx(type_name = "TEXT")]
 pub enum jobstatus {
