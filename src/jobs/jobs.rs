@@ -1,18 +1,20 @@
 use axum::{Json, extract::State, http::StatusCode};
 use sqlx::PgPool;
 use crate::models::models::{jobstruct, jobtype};
+use crate::jobs::email::send_emails;
+use crate::jobs::files::create_files;
+use crate::jobs::reports::generate_report;
 
 
 pub async fn post_jobs(
     State(pool): State<PgPool>,
     Json(job): Json<jobstruct>,
 ) -> StatusCode {
-    find_job_type(&job);
 
-    let result = sqlx::query("INSERT INTO jobstable (jobid, status, maxretries) VALUES ($1, $2, $3)")
-        .bind(job.jobid)
-        .bind(job.status)
-        .bind(job.maxretries)
+    let result = sqlx::query("INSERT INTO jobstable (jobid, status, maxretries, jobtype) VALUES ($1, pending, $3, $4)")
+        .bind(&job.jobid)
+        .bind(&job.maxretries)
+        .bind(&job.jobtype)
         .execute(&pool)
         .await; 
 
@@ -27,12 +29,4 @@ pub async fn post_jobs(
     }
 }
 
-async fn find_job_type(
-    job: &jobstruct
-) {
-    match job.jobtype {
-        jobtype::Email => {},
-        jobtype::Files => {},
-        jobtype::Report => {},
-    }
-}
+async fn claim_next_job() {}
